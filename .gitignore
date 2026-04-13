@@ -1,0 +1,78 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+*.keystore
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Node (some tooling exists at repo root)
+/node_modules/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/app/.cxx/
+
+# Android local config
+/android/local.properties
+/android/.gradle/
+
+# iOS dependencies/build artifacts
+/ios/Pods/
+/ios/.symlinks/
+
+# Firebase emulator/cache
+.firebase/
+
+# Environment variables
+.env
+
+# Service account keys — NEVER commit credentials to the repo
+# The app must have zero privileged credentials. FCM is sent via Cloud Functions.
+*service-account*.json
+*serviceAccount*.json
+*-credentials.json
+assets/chattick-llc-*.json
+assets/**/*.json
+GEMINI.md
+/.github
+/.serena
+
+# FVM Version Cache
+.fvm/

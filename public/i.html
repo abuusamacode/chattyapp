@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join ChatTick - Secure Encrypted Messaging</title>
+    <meta name="description" content="Download Chattick - Privacy-first encrypted messaging app">
+    <meta property="og:title" content="Join Chattick - Secure Encrypted Messaging">
+    <meta property="og:description" content="Download Chattick - Privacy-first encrypted messaging app">
+    <meta property="og:image" content="https://chattick-llc.web.app/assets/logo.png">
+    <link rel="icon" href="./assets/logo.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Inter, Arial, sans-serif;
+            background: linear-gradient(135deg, #1BA1B6 0%, #20B2AA 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 720px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #1BA1B6 0%, #20B2AA 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(27, 161, 182, 0.3);
+        }
+
+        .logo img {
+            width: 56px;
+            height: 56px;
+            display: block;
+        }
+
+        h1 {
+            color: #0f172a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .referral-code {
+            background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%);
+            border: 1px solid rgba(27, 161, 182, 0.1);
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .referral-code p {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .referral-code .code {
+            color: #1BA1B6;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            word-break: break-all;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            gap: 10px;
+        }
+
+        .download-btn.android {
+            background: linear-gradient(180deg, #39d683, #2fc874);
+            color: white;
+            box-shadow: 0 6px 18px rgba(47, 200, 116, 0.2);
+        }
+
+        .download-btn.android:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 9px rgba(47, 200, 116, 0.15);
+        }
+
+        .download-btn.ios {
+            background: #0f172a;
+            color: white;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.15);
+        }
+
+        .download-btn.ios:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 9px rgba(2, 6, 23, 0.1);
+        }
+
+        .download-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .ios-note {
+            background: linear-gradient(135deg, #fff8e6, #fff9f0);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+            text-align: left;
+            display: none;
+        }
+
+        .ios-note.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ios-note h3 {
+            color: #92400e;
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .ios-note p {
+            color: #b45309;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .features {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+        }
+
+        /* Taglines section */
+        .taglines {
+            margin: 24px 0 8px;
+            text-align: left;
+        }
+
+        .taglines h2 {
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .taglines .lead {
+            color: #475569;
+            font-size: 13px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .tagline-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline-item {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f5f7fa 100%);
+            border: 1px solid rgba(26, 161, 182, 0.08);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            gap: 10px;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .tagline-item:active {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+            border-color: rgba(26, 161, 182, 0.24);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 161, 182, 0.08);
+        }
+
+        .tagline-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Icon gradient backgrounds */
+        .tagline-item:nth-child(1) .tagline-icon {
+            background: linear-gradient(135deg, #fef3c7, #fcd34d);
+        }
+
+        .tagline-item:nth-child(2) .tagline-icon {
+            background: linear-gradient(135deg, #dbeafe, #93c5fd);
+        }
+
+        .tagline-item:nth-child(3) .tagline-icon {
+            background: linear-gradient(135deg, #f0fdf4, #86efac);
+        }
+
+        .tagline-item:nth-child(4) .tagline-icon {
+            background: linear-gradient(135deg, #fce7f3, #f472b6);
+        }
+
+        .tagline-item:nth-child(5) .tagline-icon {
+            background: linear-gradient(135deg, #e9d5ff, #d8b4fe);
+        }
+
+        .tagline-item:nth-child(6) .tagline-icon {
+            background: linear-gradient(135deg, #fed7aa, #fb923c);
+        }
+
+        .tagline-item:nth-child(7) .tagline-icon {
+            background: linear-gradient(135deg, #cffafe, #67e8f9);
+        }
+
+        .tagline-item:nth-child(8) .tagline-icon {
+            background: linear-gradient(135deg, #fecaca, #f87171);
+        }
+
+        .tagline-item:nth-child(9) .tagline-icon {
+            background: linear-gradient(135deg, #c7d2fe, #a5b4fc);
+        }
+
+        .tagline-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            align-items: flex-start;
+        }
+
+        .tagline-item h4 {
+            font-size: 13px;
+            margin: 0;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .tagline-item p {
+            margin: 0;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        @media (min-width: 640px) {
+            .tagline-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .tagline-item:hover {
+                background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+                border-color: rgba(26, 161, 182, 0.24);
+                transform: translateY(-4px);
+                box-shadow: 0 8px 24px rgba(26, 161, 182, 0.1);
+            }
+
+            .taglines h2 {
+                font-size: 20px;
+            }
+
+            .taglines .lead {
+                font-size: 14px;
+            }
+        }
+
+        .features {
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(15, 23, 42, 0.06);
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background 0.15s ease;
+        }
+
+        .feature:active {
+            background: rgba(15, 23, 42, 0.03);
+        }
+
+        .feature-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: linear-gradient(135deg, #f0fdf4, #f5f7fa);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            color: #0f172a;
+            font-size: 13px;
+            margin: 0 0 3px 0;
+            font-weight: 700;
+        }
+
+        .feature-text p {
+            color: #64748b;
+            font-size: 12px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(15, 23, 42, 0.06);
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* Accessibility helpers */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        a:focus,
+        .download-btn:focus {
+            outline: 3px solid rgba(27, 161, 182, 0.24);
+            outline-offset: 2px;
+        }
+
+        .legal-link {
+            color: #0b7285;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 0 4px;
+            display: inline-block;
+        }
+
+        .legal-link:focus {
+            outline: 2px dashed rgba(11, 114, 133, 0.35);
+            outline-offset: 2px;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 36px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .feature {
+                margin-bottom: 15px;
+                padding: 12px;
+            }
+
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .feature-text h4 {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .download-btn {
+                padding: 13px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="./assets/logo.png" alt="Chattick logo">
+        </div>
+        <h1>Join ChatTick</h1>
+        <p class=" subtitle">Secure, private messaging for everyone</p>
+
+        <div class="referral-code">
+            <p>Your friend shared this referral:</p>
+            <div class="code" id="referralCode">LOADING...</div>
+        </div>
+
+        <div class="ios-note" id="iosNote">
+            <h3>📱 iOS Users:</h3>
+            <p>After installing Chattick from the App Store, <strong>tap this link again</strong> to automatically
+                claim
+                your referral code.</p>
+        </div>
+
+        <div class="download-buttons">
+            <a href="#" class="download-btn android" id="androidBtn">
+                <svg width="800px" height="800px" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M7.5 4C6.44445 4 5.44766 4.25161 4.56634 4.69812L2.91603 2.22266L2.08398 2.77736L3.71104 5.21794C2.06927 6.39771 1 8.32399 1 10.5V13H14V10.5C14 8.32399 12.9307 6.39772 11.289 5.21795L12.916 2.77736L12.084 2.22266L10.4337 4.69812C9.55235 4.25161 8.55556 4 7.5 4ZM5 10H4V9H5V10ZM10 10H11V9H10V10Z"
+                        fill="currentColor" />
+                </svg>
+                Download for Android
+            </a>
+
+            <a href="https://apps.apple.com/app/chattick/id6738986604" target="_blank" class="download-btn ios"
+                id="iosBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+                </svg>
+                Download for iOS
+            </a>
+        </div>
+
+        <div class="taglines" aria-labelledby="taglines-heading">
+            <h2 id="taglines-heading">More Than Just a Chat App</h2>
+            <p class="lead">Stay connected without compromising your privacy. Enjoy seamless, encrypted messaging with
+                full control over your data. Earn rewards while chatting because your time is valuable.</p>
+
+            <div class="tagline-grid">
+                <div class="tagline-item">
+                    <div class="tagline-icon">🔒</div>
+                    <div class="tagline-text">
+                        <h4>Total Privacy</h4>
+                        <p>Conversations stay yours — always encrypted, always private.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">💰</div>
+                    <div class="tagline-text">
+                        <h4>Chat & Earn</h4>
+                        <p>Share, engage, and refer to unlock monthly bonuses.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">✋</div>
+                    <div class="tagline-text">
+                        <h4>Low Permissions</h4>
+                        <p>No device scanning. No contact snooping, minimum device permissions.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">💎</div>
+                    <div class="tagline-text">
+                        <h4>Data Ownership</h4>
+                        <p>Own your data and conversations.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">🎁</div>
+                    <div class="tagline-text">
+                        <h4>Referral Rewards</h4>
+                        <p>Refer friends, grow your circle, and earn without limits.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">🛡️</div>
+                    <div class="tagline-text">
+                        <h4>Security by Default</h4>
+                        <p>Only what's needed — and nothing more. E2E Encryption.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">✨</div>
+                    <div class="tagline-text">
+                        <h4>True Freedom</h4>
+                        <p>No ads, no limits, no trackers. Just you and your chat.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">🎉</div>
+                    <div class="tagline-text">
+                        <h4>Contests & Gifts</h4>
+                        <p>Win rewards, send perks, and make chatting fun again.</p>
+                    </div>
+                </div>
+
+                <div class="tagline-item">
+                    <div class="tagline-icon">⚡</div>
+                    <div class="tagline-text">
+                        <h4>Zero Overreach</h4>
+                        <p>We never request unnecessary access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="footer" role="contentinfo">
+            <p class="sr-only">By downloading, you agree to our Terms of Service and Privacy Policy.</p>
+            <nav aria-label="Legal links">
+                <a href="https://chattick.app/terms-of-service/" target="_blank" rel="noopener noreferrer"
+                    class="legal-link" aria-label="Open Terms of Service (opens in new tab)">Terms of Service</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://chattick.app/privacy-policy/" target="_blank" rel="noopener noreferrer"
+                    class="legal-link" aria-label="Open Privacy Policy (opens in new tab)">Privacy Policy</a>
+            </nav>
+            <p style="color:#999;margin-top:8px;font-size:12px;">By downloading, you agree to our Terms of Service
+                and Privacy Policy.</p>
+        </div>
+    </div>
+
+    <script>
+        // Parse referral code from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const referralCode = urlParams.get('r');
+
+        // Display referral code
+        if (referralCode) {
+            document.getElementById('referralCode').textContent = referralCode;
+        } else {
+            document.getElementById('referralCode').textContent = 'INVALID';
+        }
+
+        // Detect platform
+        const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+        const isAndroid = /android/i.test(userAgent);
+        const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+
+        // Configure buttons based on platform
+        const androidBtn = document.getElementById('androidBtn');
+        const iosBtn = document.getElementById('iosBtn');
+        const iosNote = document.getElementById('iosNote');
+
+        if (referralCode) {
+            // Log click event (no await, fire and forget)
+            fetch('https://us-central1-chattick-7fff8.cloudfunctions.net/logReferralClick', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    referralCode: referralCode,
+                    platform: isAndroid ? 'android' : isIOS ? 'ios' : 'web'
+                })
+            }).catch(() => { });
+
+            // Set Android button to open Play Store with referrer parameter
+            if (isAndroid) {
+                androidBtn.href = `https://play.google.com/store/apps/details?id=com.chattick.app&referrer=ref%3D${encodeURIComponent(referralCode)}`;
+                androidBtn.style.display = 'flex';
+                iosBtn.style.display = 'none';
+            } else if (isIOS) {
+                // Show iOS note
+                iosNote.classList.add('show');
+                androidBtn.style.display = 'none';
+                iosBtn.style.display = 'flex';
+            } else {
+                // Desktop - show both buttons
+                androidBtn.href = `https://play.google.com/store/apps/details?id=com.chattick.app&referrer=ref%3D${encodeURIComponent(referralCode)}`;
+            }
+        }
+
+        // Store referral code in localStorage for iOS deep link handling
+        if (referralCode) {
+            try {
+                localStorage.setItem('pending_referral_code', referralCode);
+            } catch (e) { }
+        }
+    </script>
+</body>
+
+</html>

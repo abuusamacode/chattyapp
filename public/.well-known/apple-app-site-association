@@ -1,0 +1,19 @@
+{
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "QLZ2WZNUYE.com.chattick.app",
+                "paths": [
+                    "/i",
+                    "/i/*"
+                ]
+            }
+        ]
+    },
+    "webcredentials": {
+        "apps": [
+            "QLZ2WZNUYE.com.chattick.app"
+        ]
+    }
+}

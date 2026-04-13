@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Returning to App…</title>
+</head>
+
+<body>
+    <script>
+        (function () {
+            var qs = window.location.search || '';
+            var target = 'chattick://stripe/return' + qs;
+            try { window.location.replace(target); } catch (e) { window.location.href = target; }
+            document.write('<p>If you are not redirected, <a href="' + target + '">tap here to open the app</a>.</p>');
+        })();
+    </script>
+</body>
+
+</html>

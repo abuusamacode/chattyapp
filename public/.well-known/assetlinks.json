@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.chattick.app",
+            "sha256_cert_fingerprints": [
+                "A2:BC:4F:3C:B1:AC:C1:64:57:69:E0:F2:10:C7:11:DD:CE:84:EF:5A:B5:D2:6A:6D:7D:4A:92:0B:8A:AA:E7:04"
+            ]
+        }
+    }
+]

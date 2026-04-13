@@ -1,0 +1,12 @@
+{
+  "postman.settings.dotenv-detection-notification-visibility": false,
+  "chat.mcp.serverSampling": {
+    "Chattick/.cursor/mcp.json: revenuecat": {
+      "allowedModels": [
+        "copilot/gpt-4.1",
+        "copilot/auto"
+      ]
+    }
+  },
+  "dart.flutterSdkPath": ".fvm/versions/3.32.0"
+}

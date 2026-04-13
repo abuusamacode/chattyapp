@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_number": "523299628536",
+    "firebase_url": "https://chattick-llc-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "chattick-llc",
+    "storage_bucket": "chattick-llc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:523299628536:android:d507d37ba3700e396ba20d",
+        "android_client_info": {
+          "package_name": "com.chattick.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "523299628536-9qh4n8s09ddbpco2s6ij8i7dv384lqom.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.chattick.app",
+            "certificate_hash": "7f0556d01d4bb2f78ed899d52aa7210a87e0b0d1"
+          }
+        },
+        {
+          "client_id": "523299628536-lte29gbgrd0q7jiq6c2bblchbeqae1q0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.chattick.app",
+            "certificate_hash": "12919855ed2ee445173f0766539ece748e3d7db4"
+          }
+        },
+        {
+          "client_id": "523299628536-v2gslvtpb2pmp9cdi310hkifvdar2a1p.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.chattick.app",
+            "certificate_hash": "c506595c56b9a5469df616e4f61600cb5aae296a"
+          }
+        },
+        {
+          "client_id": "523299628536-hbfvu2bfcq1ke3n3bfkbigf5gh685dr7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDL15mjL82dgucxZhTca0Gmfl3OTG38X70"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "523299628536-hbfvu2bfcq1ke3n3bfkbigf5gh685dr7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "523299628536-out693ule1n1gofeoj0lmjoqopfvi97a.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.chattick.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

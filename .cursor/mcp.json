@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "revenuecat": {
+      "url": "http://localhost:58158/revenuecat-sse?origin=cHJvamtleV8wLjU5Njc4Njk5MjM="
+    }
+  }
+}

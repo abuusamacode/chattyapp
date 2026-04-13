@@ -1,0 +1,6 @@
+{
+  "extends": "./functions/tsconfig.dev.json",
+  "include": [
+    "functions/.eslintrc.js"
+  ]
+}
